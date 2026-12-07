@@ -467,7 +467,7 @@ const openapi = {
         type: "object",
         required: ["login", "password"],
         properties: {
-          login: { type: "string", example: "ivan.ivanov@mirea.ru" },
+          login: { type: "string", example: "ivan.ivanov@example.com" },
           password: { type: "string", example: "123456" },
           providerMode: { type: "string", enum: ["LKS", "ATTENDANCE"], example: "LKS" },
         },

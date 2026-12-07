@@ -1,4 +1,5 @@
 .git
+.github
 .next
 .pulse-local
 .release-check
@@ -9,6 +10,10 @@ node_modules
 npm-debug.log
 Dockerfile
 docker-compose.yml
+compose.production.yml
+deploy
+monitoring
+docs
 .env*
 *.docx
 docx_extract.txt

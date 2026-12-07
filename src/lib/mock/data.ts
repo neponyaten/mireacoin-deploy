@@ -18,7 +18,7 @@ export const usersSeed: InternalUser[] = [
   {
     id: "u-student-1",
     studentId: "MIR-230011",
-    email: "ivan.ivanov@mirea.ru",
+    email: "ivan.ivanov@example.com",
     displayName: "Иван Иванов",
     firstName: "Иван",
     lastName: "Иванов",
@@ -56,7 +56,7 @@ export const usersSeed: InternalUser[] = [
   {
     id: "u-leader-1",
     studentId: "MIR-230077",
-    email: "maria.petrova@mirea.ru",
+    email: "maria.petrova@example.com",
     displayName: "Мария Петрова",
     firstName: "Мария",
     lastName: "Петрова",
@@ -94,7 +94,7 @@ export const usersSeed: InternalUser[] = [
   {
     id: "u-student-2",
     studentId: "MIR-230054",
-    email: "alex.smirnov@mirea.ru",
+    email: "alex.smirnov@example.com",
     displayName: "Алексей Смирнов",
     firstName: "Алексей",
     lastName: "Смирнов",

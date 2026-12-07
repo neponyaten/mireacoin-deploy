@@ -1,0 +1,51 @@
+services:
+  mireacoin:
+    build: !reset null
+    image: ${MIREACOIN_IMAGE:?Set MIREACOIN_IMAGE to a published commit tag}
+    ports: !reset []
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_APP_URL: https://${MIREACOIN_DOMAIN:?Set MIREACOIN_DOMAIN}
+      MIREA_OIDC_REDIRECT_URI: https://${MIREACOIN_DOMAIN:?Set MIREACOIN_DOMAIN}/api/auth/callback/mirea
+      MIREA_OIDC_CLIENT_ID: ${MIREA_OIDC_CLIENT_ID:-}
+      MIREA_OIDC_CLIENT_SECRET: ${MIREA_OIDC_CLIENT_SECRET:-}
+      MIREA_OIDC_RESPONSE_MODE: ${MIREA_OIDC_RESPONSE_MODE:-query}
+      ATTENDANCE_SYNC_ENABLED: ${ATTENDANCE_SYNC_ENABLED:-false}
+      MIREA_PULSE_SYNC_URL: ${MIREA_PULSE_SYNC_URL:-}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(response => { process.exitCode = response.ok ? 0 : 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+      mireacoin:
+        condition: service_healthy
+    environment:
+      MIREACOIN_DOMAIN: ${MIREACOIN_DOMAIN:?Set MIREACOIN_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  blackbox:
+    restart: unless-stopped
+
+  prometheus:
+    restart: unless-stopped
+
+  grafana:
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD}
+
+volumes:
+  caddy_data:
+  caddy_config:

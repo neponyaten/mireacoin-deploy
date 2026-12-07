@@ -1,0 +1,4 @@
+{$MIREACOIN_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy mireacoin:3000
+}

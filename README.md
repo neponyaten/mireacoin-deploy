@@ -1,8 +1,18 @@
 # MireaCoin
 
+[![Container CI and release](https://github.com/neponyaten/mireacoin-deploy/actions/workflows/release.yml/badge.svg)](https://github.com/neponyaten/mireacoin-deploy/actions/workflows/release.yml)
+
 MireaCoin — студенческий пет-проект для РТУ МИРЭА. Кабинет превращает учебные баллы из Pulse в монеты MC, показывает историю начислений и позволяет собирать коллекцию, настраивать вид монеты и сравнивать результаты в рейтинге.
 
 **Стек** · Next.js, TypeScript, Prisma, SQLite для локального стенда, PostgreSQL для Vercel.
+
+![Иллюстрация MireaCoin](public/mireacoin-hero.webp)
+
+## Сборка, релиз и деплой
+
+- **CI.** На каждый PR в `main` GitHub Actions собирает Docker-образ, запускает его с временной SQLite и проверяет главную страницу и `/api/health`.
+- **Релиз.** Из `main` Actions собирает и проверяет образы на AMD64 и ARM64, после чего публикует один тег коммита в GHCR для обеих архитектур.
+- **VPS.** Compose скачивает готовый образ, Caddy обслуживает сайт по HTTPS, Prometheus и Grafana остаются доступны через SSH-туннель. Порядок запуска, проверки и отката описан в [инструкции деплоя](docs/vps.md).
 
 ## Запуск сайта и мониторинга
 
