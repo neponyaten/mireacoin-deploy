@@ -1,0 +1,7 @@
+.env*
+.pulse-local/
+.release-check/
+deliverables/
+prisma/dev.db*
+docx_extract.txt
+method_extract.txt

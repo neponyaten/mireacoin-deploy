@@ -1,0 +1,16 @@
+.git
+.next
+.pulse-local
+.release-check
+deliverables
+prisma/*.db*
+prisma/postgres/schema.prisma
+node_modules
+npm-debug.log
+Dockerfile
+docker-compose.yml
+.env*
+*.docx
+docx_extract.txt
+method_extract.txt
+docx_media
